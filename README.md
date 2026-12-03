@@ -1,243 +1,127 @@
+<div align="center">
+
 # 🏦 Bank Management System
 
-A console-based Bank Management System built in **C++** using Object-Oriented Programming principles. The system simulates real-world banking operations with a multi-screen architecture, custom utility libraries, and flat-file data persistence.
+**A modular C++20 console-based banking application with client management, financial transactions, role-based user permissions, and currency exchange.**
+
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+![IDE](https://img.shields.io/badge/Visual%20Studio-v145%20Toolset-5C2D91?style=for-the-badge&logo=visualstudio&logoColor=white)
+![Storage](https://img.shields.io/badge/Persistence-Flat%20File%20I%2FO-4CAF50?style=for-the-badge)
+
+</div>
 
 ---
 
-## 📋 Table of Contents
+## 📖 Project Overview
 
-- [Overview](#overview)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Class Structure](#class-structure)
-- [Data Persistence](#data-persistence)
-- [Custom Libraries](#custom-libraries)
-- [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
-- [OOP Concepts Applied](#oop-concepts-applied)
+The **Bank Management System** is an object-oriented C++ console application designed to manage core day-to-day banking operations. It provides a structured menu-driven interface for bank staff to manage client accounts, execute deposits/withdrawals/transfers, administer system users with granular access permissions, audit login and transfer logs, and perform currency rate lookups and conversions.
+
+The codebase is organized with a clean separation between public interfaces (`include/`), implementations (`src/`), custom reusable utility libraries (`utils/`), domain models (`core/`), and UI screens (`screens/`).
 
 ---
 
-## Overview
+## ✨ Key Features
 
-This project is a fully functional bank management application that runs in the console. It supports multi-user access with role-based permissions, full CRUD operations on clients and users, financial transactions, transfer auditing, and a currency exchange module — all without a database, using flat text files for storage.
-
----
-
-## ✨ Features
-
-### 👤 Client Management
-- List all clients
-- Add new clients
-- Find a client by account number
-- Update client information
-- Delete a client
-
-### 💰 Transactions
-- Deposit funds into an account
-- Withdraw funds from an account
-- Transfer funds between accounts (with full transfer log)
-- View total balances across all accounts
-
-### 🔐 User Management (Access Control)
-- List all system users
-- Add new users
-- Find, update, and delete users
-- Role-based permission system
-
-### 🔑 Login & Security
-- Secure login screen with credential verification
-- Persistent login session register (`LoginRegister.txt`) with timestamps
-
-### 💱 Currency Exchange
-- View list of all supported currencies
-- Find a specific currency
-- Update exchange rates
-- Currency calculator (convert between currencies)
-
-### 📋 Auditing
-- Transfer log (`TransferLog.txt`) tracking all inter-account transactions
+| Module | Implemented Capabilities |
+| :--- | :--- |
+| **🔐 Authentication & Access Control** | • User login via `clsLoginScreen` with a 3-attempt lockout limit.<br>• Bitmask-based permission checking (`clsUser::enPermissions` & `clsScreen::CheckAccessRights`) across screens.<br>• Automatic login auditing (`clsUser::RegisterLogIn`) and log viewing via `clsLoginRegisterScreen`.<br>• Password encryption/decryption in storage using `clsUtil::EncryptText` / `clsUtil::DecryptText`. |
+| **👥 Client Management** | • List all bank clients (`clsClientListScreen`).<br>• Add new clients with duplicate account number validation (`clsAddNewClientScreen`).<br>• Update existing client details (`clsUpdateClientScreen`), delete clients (`clsDeleteClientScreen`), and search by account number (`clsFindClientScreen`). |
+| **💸 Financial Transactions** | • Deposit funds (`clsDepositScreen`) and withdraw funds with balance validation (`clsWithdrawScreen`).<br>• View total balances across all accounts with numeric-to-text conversion (`clsTotalBalancesScreen`).<br>• Transfer funds between client accounts (`clsTransferScreen`) and inspect transfer history (`clsTransferLogScreen`). |
+| **🛠️ User Management** | • List, add, update, delete, and find system users (`clsManageUsersScreen`, `clsListUsersScreen`, `clsAddNewUserScreen`, `clsUpdateUserScreen`, `clsDeleteUserScreen`, `clsFindUserScreen`).<br>• Assign full access (`-1`) or selective per-module permissions during user creation/update. |
+| **💱 Currency Exchange** | • List all supported currencies and USD exchange rates (`clsCurrenciesListScreen`).<br>• Find currencies by currency code or country name (`clsFindCurrencyScreen`).<br>• Update exchange rates (`clsUpdateCurrencyRateScreen`) and convert amounts between currencies (`clsCurrencyCalculatorScreen`). |
 
 ---
 
-## 🏗️ Architecture
+## 📁 Project Structure
 
-The project follows a **layered screen-based architecture**:
-
-```
-Login Screen
-    └── Main Screen
-            ├── Client Management Screen
-            │       ├── List Clients
-            │       ├── Add Client
-            │       ├── Find Client
-            │       ├── Update Client
-            │       └── Delete Client
-            ├── Transactions Screen
-            │       ├── Deposit
-            │       ├── Withdraw
-            │       ├── Transfer
-            │       ├── Transfer Log
-            │       └── Total Balances
-            ├── Manage Users Screen
-            │       ├── List Users
-            │       ├── Add User
-            │       ├── Find User
-            │       ├── Update User
-            │       └── Delete User
-            ├── Currency Exchange Screen
-            │       ├── Currencies List
-            │       ├── Find Currency
-            │       ├── Update Rate
-            │       └── Currency Calculator
-            └── Login Register
+```text
+Bank Project/
+├── Bank Project.vcxproj          # Visual Studio project configuration (C++20, Win32/x64)
+├── Bank Project.vcxproj.filters  # IDE folder filters matching include/ and src/
+├── Clients.txt                   # Client records store
+├── Users.txt                     # User accounts & encrypted credentials store
+├── Currencies.txt                # Currency codes & exchange rates store
+├── LoginRegister.txt             # Login audit log
+├── TransferLog.txt               # Transfer log data file
+├── include/                      # Header files (.h)
+│   ├── core/                     # Domain models (clsPerson, clsBankClient, clsUser, clsCurrency, Global)
+│   ├── utils/                    # Reusable utility libraries (clsString, clsDate, clsUtil, clsInputValidate)
+│   └── screens/                  # Console UI screens grouped by module
+│       ├── auth/                 # clsLoginScreen, clsLoginRegisterScreen
+│       ├── clients/              # Client CRUD & list screens
+│       ├── transactions/         # Deposit, withdraw, balances, transfer & log screens
+│       ├── users/                # User management & CRUD screens
+│       └── currency/             # Currency exchange & calculator screens
+└── src/                          # Implementation files (.cpp) mirroring include/
+    ├── main.cpp                  # Application entry point
+    ├── core/
+    ├── utils/
+    └── screens/
 ```
 
 ---
 
-## 🧱 Class Structure
+## 🧠 Technical Highlights
 
-```
-clsPerson  (Base Class)
-├── clsBankClient
-└── clsUser
-
-clsScreen  (Base Screen Class)
-└── All screen classes inherit from clsScreen
-```
-
-| Class | Responsibility |
-|---|---|
-| `clsPerson` | Base class with shared attributes (name, phone, etc.) |
-| `clsBankClient` | Bank client entity with account logic |
-| `clsUser` | System user with permissions |
-| `clsCurrency` | Currency entity with exchange rate |
-| `clsScreen` | Base class for all UI screens (header rendering, access control) |
+- **Object-Oriented Design**: Uses inheritance (`clsBankClient` and `clsUser` inherit from `clsPerson`; all UI screens inherit from `clsScreen`) and encapsulation of domain state and file persistence logic.
+- **Header / Source Separation**: Declarations in `include/` and definitions in `src/` reduce coupling and prevent circular include dependencies across screens.
+- **Custom C++ Utility Libraries**: Built-in, self-contained helper classes for string manipulation (`clsString`), date/calendar arithmetic (`clsDate`), console input validation (`clsInputValidate`), and encryption/number-to-text formatting (`clsUtil`).
+- **Modular Screen Architecture**: Screens are grouped by domain responsibility (`auth`, `clients`, `transactions`, `users`, `currency`), with shared header rendering and permission enforcement in `clsScreen`.
+- **File-Based Persistence**: Uses `fstream` with `#//#`-delimited records to persist clients, users, currencies, login history, and transfer logs without external database dependencies.
 
 ---
 
-## 💾 Data Persistence
+## 🛠️ Technologies Used
 
-No database is used. All data is stored in plain text files using delimiter-based serialization:
-
-| File | Contents |
-|---|---|
-| `Clients.txt` | All registered bank clients |
-| `Users.txt` | System users and credentials |
-| `Currencies.txt` | Currency list with exchange rates |
-| `LoginRegister.txt` | Login session history with timestamps |
-| `TransferLog.txt` | Full history of all fund transfers |
-
-Data is loaded into C++ objects at runtime and saved back after each operation.
-
----
-
-## 🔧 Custom Libraries
-
-| Library | Description |
-|---|---|
-| `clsString` | String operations: tokenization, splitting, trimming, formatting |
-| `clsDate` | Date handling: parsing, formatting, timestamp generation |
-| `clsInputValidate` | Input validation: type checking, range enforcement, error handling |
-| `clsUtil` | General-purpose utility functions shared across screens |
+- **Language**: C++20 (`/std:c++20`)
+- **IDE & Compiler**: Microsoft Visual Studio (MSVC `v145` platform toolset, Windows SDK 10.0)
+- **Standard Library**: STL (`iostream`, `fstream`, `vector`, `string`, `iomanip`, `limits`)
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Windows OS
-- Visual Studio (2019 or later recommended)
-- C++17 or later
 
-### Build & Run
+- **Windows 10 / 11**
+- **Visual Studio 2022 or newer** with the **Desktop development with C++** workload installed (`v145` toolset or compatible MSVC toolset).
 
-1. Clone the repository:
+### Clone & Build
+
+1. **Clone the repository**
    ```bash
-   git clone https://github.com/mostafamansour745-dotcom/Bank-Management-System.git
+   git clone https://github.com/mostafamansour745-dotcom/<your-repo-name>.git
+   cd "<your-repo-name>"
    ```
 
-2. Open `Bank Project.slnx` in Visual Studio.
+2. **Open the Solution**
+   - Open `Bank Project.slnx` in Visual Studio.
 
-3. Build the solution (`Ctrl + Shift + B`).
+3. **Build the Project**
+   - Select your target configuration (`Debug` or `Release`) and platform (`x64` or `Win32`).
+   - Build via **Build → Build Solution** (`Ctrl+Shift+B`).
+   - The project is preconfigured with `$(ProjectDir)include` in **Additional Include Directories**.
 
-4. Run the project (`F5`).
-
-> The application will launch in the console. Use the default credentials in `Users.txt` to log in.
-
----
-
-## 📁 Project Structure
-
-```
-Bank-Management-System/
-│
-├── Bank Project.cpp                  # Entry point
-│
-├──── Core Models ──
-├── clsPerson.h                       # Base person class
-├── clsBankClient.h                   # Bank client model
-├── clsUser.h                         # System user model
-├── clsCurrency.h                     # Currency model
-│
-├── ── Screens ──
-├── clsScreen.h                       # Base screen class
-├── clsMainScreen.h                   # Main menu
-├── clsLoginScreen.h                  # Login screen
-├── clsListScreen.h                   # Client list
-├── clsAddNewClientsScreen.h          # Add client
-├── clsFindClientScreen.h             # Find client
-├── clsUpdateClientScreen.h           # Update client
-├── clsDeleteClientScreen.h           # Delete client
-├── clsTransactionsScreen.h           # Transactions menu
-├── clsDepositScreen.h                # Deposit
-├── clsWithDrawScreen.h               # Withdraw
-├── clsTransferScreen.h               # Transfer
-├── clsTransferLogScreen.h            # Transfer history
-├── clsTotalbalancesScreen.h          # Total balances
-├── clsManageUserScreen.h             # User management menu
-├── clsListUserScreen.h               # List users
-├── clsAddNewUserScreen.h             # Add user
-├── clsFindUserScreen.h               # Find user
-├── clsUpdateUserScreen.h             # Update user
-├── clsDeleteUserScreen.h             # Delete user
-├── clsLoginRegisterScreen.h          # Login history
-├── clsCurrencyExchangeMainScreen.h   # Currency menu
-├── clsCurrenciesListScreen.h         # Currency list
-├── clsFindCurrencyScreen.h           # Find currency
-├── clsUpdateCurrencyRateScreen.h     # Update rate
-├── clsCurrencyCalculatorScreen.h     # Currency calculator
-│
-├── ── Utility Libraries ──
-├── clsString.h                       # String utilities
-├── clsDate.h                         # Date utilities
-├── clsInputValidate.h                # Input validation
-├── clsUtil.h                         # General utilities
-├── Global.h                          # Global constants/enums
-│
-└── ── Data Files ──
-    ├── Clients.txt
-    ├── Users.txt
-    ├── Currencies.txt
-    ├── LoginRegister.txt
-    └── TransferLog.txt
-```
+4. **Run the Application**
+   - Run via **Debug → Start Without Debugging** (`Ctrl+F5`), or execute the compiled binary from the project root directory so it locates the `.txt` data files.
 
 ---
 
-## 🎯 OOP Concepts Applied
+## 🔮 Future Improvements
 
-| Concept | Implementation |
-|---|---|
-| **Inheritance** | `clsBankClient` and `clsUser` inherit from `clsPerson`; all screens inherit from `clsScreen` |
-| **Encapsulation** | Private data members with controlled access through properties and methods |
-| **Abstraction** | `clsScreen` provides a blueprint; each screen implements its own logic |
-| **Separation of Concerns** | UI layer (screens) is fully separated from business/model layer |
-| **Serialization** | Custom text parsing to convert between file records and live objects |
+The following enhancements are not currently implemented and are proposed for future iterations:
+
+- Replace flat-file `.txt` storage with an embedded relational database (e.g., SQLite).
+- Replace simple character-shift text encryption with a cryptographic hashing algorithm (e.g., SHA-256 / Argon2) for user passwords.
+- Remove Windows-specific `system("cls")` / `system("pause>0")` calls and `__declspec(property(...))` extensions to make the codebase cross-platform.
+- Add automated unit tests for core domain classes (`clsBankClient`, `clsUser`, `clsCurrency`) and utility libraries (`clsString`, `clsDate`).
 
 ---
 
-## 👨‍💻 Author
+## 👤 Author
 
 **Mostafa Mansour**
+
 - GitHub: [@mostafamansour745-dotcom](https://github.com/mostafamansour745-dotcom)
+- LinkedIn: [Mostafa Mansour](https://www.linkedin.com/in/mostafa-mansour-1ab050381)

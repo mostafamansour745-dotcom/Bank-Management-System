@@ -9,157 +9,291 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
-    <Filter Include="Resource Files">
+    <Filter Include="Data Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+      <Extensions>txt</Extensions>
     </Filter>
     <Filter Include="Header Files\Core">
       <UniqueIdentifier>{28dbc9ed-78d0-4d18-883e-a93dbbe41a4d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\Libraries">
+    <Filter Include="Header Files\Utils">
       <UniqueIdentifier>{d6afccce-6528-4e04-90fd-a249152137e5}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\Screens">
       <UniqueIdentifier>{b7af3f6b-5007-4724-9d57-af115459587f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Screens\Auth">
+      <UniqueIdentifier>{1a4e73a1-9b34-4a47-98b5-1c23e5768910}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screens\Clients">
+      <UniqueIdentifier>{4f6000e3-8cf2-41ed-af97-2829e86ba62d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screens\Transactions">
+      <UniqueIdentifier>{ef275878-6a12-4be0-8f2a-fa44ce795377}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Header Files\Screens\Users">
       <UniqueIdentifier>{bd8b3337-c0e4-498c-9308-013715f251a5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\Screens\Client">
-      <UniqueIdentifier>{4f6000e3-8cf2-41ed-af97-2829e86ba62d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Header Files\Screens\Client\Transaction">
-      <UniqueIdentifier>{ef275878-6a12-4be0-8f2a-fa44ce795377}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Header Files\Screens\Client\CurrencyExchange">
+    <Filter Include="Header Files\Screens\Currency">
       <UniqueIdentifier>{32a96801-35fa-4177-bef2-43a94af0eefe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Core">
+      <UniqueIdentifier>{a1b2c3d4-1111-4000-8000-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Utils">
+      <UniqueIdentifier>{a1b2c3d4-1111-4000-8000-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Screens">
+      <UniqueIdentifier>{a1b2c3d4-1111-4000-8000-000000000003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Screens\Auth">
+      <UniqueIdentifier>{a1b2c3d4-1111-4000-8000-000000000004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Screens\Clients">
+      <UniqueIdentifier>{a1b2c3d4-1111-4000-8000-000000000005}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Screens\Transactions">
+      <UniqueIdentifier>{a1b2c3d4-1111-4000-8000-000000000006}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Screens\Users">
+      <UniqueIdentifier>{a1b2c3d4-1111-4000-8000-000000000007}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Screens\Currency">
+      <UniqueIdentifier>{a1b2c3d4-1111-4000-8000-000000000008}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Bank Project.cpp">
+    <ClCompile Include="src\main.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Global.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\clsPerson.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\clsBankClient.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\clsUser.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\clsCurrency.cpp">
+      <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\clsString.cpp">
+      <Filter>Source Files\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\clsDate.cpp">
+      <Filter>Source Files\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\clsInputValidate.cpp">
+      <Filter>Source Files\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\clsUtil.cpp">
+      <Filter>Source Files\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\clsScreen.cpp">
+      <Filter>Source Files\Screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\clsMainScreen.cpp">
+      <Filter>Source Files\Screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\auth\clsLoginScreen.cpp">
+      <Filter>Source Files\Screens\Auth</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\auth\clsLoginRegisterScreen.cpp">
+      <Filter>Source Files\Screens\Auth</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\clients\clsClientListScreen.cpp">
+      <Filter>Source Files\Screens\Clients</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\clients\clsAddNewClientScreen.cpp">
+      <Filter>Source Files\Screens\Clients</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\clients\clsDeleteClientScreen.cpp">
+      <Filter>Source Files\Screens\Clients</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\clients\clsUpdateClientScreen.cpp">
+      <Filter>Source Files\Screens\Clients</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\clients\clsFindClientScreen.cpp">
+      <Filter>Source Files\Screens\Clients</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\transactions\clsTransactionsScreen.cpp">
+      <Filter>Source Files\Screens\Transactions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\transactions\clsDepositScreen.cpp">
+      <Filter>Source Files\Screens\Transactions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\transactions\clsWithdrawScreen.cpp">
+      <Filter>Source Files\Screens\Transactions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\transactions\clsTotalBalancesScreen.cpp">
+      <Filter>Source Files\Screens\Transactions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\transactions\clsTransferScreen.cpp">
+      <Filter>Source Files\Screens\Transactions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\transactions\clsTransferLogScreen.cpp">
+      <Filter>Source Files\Screens\Transactions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\users\clsManageUsersScreen.cpp">
+      <Filter>Source Files\Screens\Users</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\users\clsListUsersScreen.cpp">
+      <Filter>Source Files\Screens\Users</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\users\clsAddNewUserScreen.cpp">
+      <Filter>Source Files\Screens\Users</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\users\clsDeleteUserScreen.cpp">
+      <Filter>Source Files\Screens\Users</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\users\clsUpdateUserScreen.cpp">
+      <Filter>Source Files\Screens\Users</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\users\clsFindUserScreen.cpp">
+      <Filter>Source Files\Screens\Users</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\currency\clsCurrencyExchangeMainScreen.cpp">
+      <Filter>Source Files\Screens\Currency</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\currency\clsCurrenciesListScreen.cpp">
+      <Filter>Source Files\Screens\Currency</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\currency\clsFindCurrencyScreen.cpp">
+      <Filter>Source Files\Screens\Currency</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\currency\clsUpdateCurrencyRateScreen.cpp">
+      <Filter>Source Files\Screens\Currency</Filter>
+    </ClCompile>
+    <ClCompile Include="src\screens\currency\clsCurrencyCalculatorScreen.cpp">
+      <Filter>Source Files\Screens\Currency</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="Clients.txt" />
+    <Text Include="Clients.txt">
+      <Filter>Data Files</Filter>
+    </Text>
     <Text Include="Users.txt">
-      <Filter>Source Files</Filter>
+      <Filter>Data Files</Filter>
     </Text>
     <Text Include="LoginRegister.txt">
-      <Filter>Source Files</Filter>
+      <Filter>Data Files</Filter>
     </Text>
     <Text Include="TransferLog.txt">
-      <Filter>Source Files</Filter>
+      <Filter>Data Files</Filter>
     </Text>
     <Text Include="Currencies.txt">
-      <Filter>Source Files</Filter>
+      <Filter>Data Files</Filter>
     </Text>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="clsPerson.h">
+    <ClInclude Include="include\core\Global.h">
       <Filter>Header Files\Core</Filter>
     </ClInclude>
-    <ClInclude Include="clsBankClient.h">
+    <ClInclude Include="include\core\clsPerson.h">
       <Filter>Header Files\Core</Filter>
     </ClInclude>
-    <ClInclude Include="clsUser.h">
+    <ClInclude Include="include\core\clsBankClient.h">
       <Filter>Header Files\Core</Filter>
     </ClInclude>
-    <ClInclude Include="clsString.h">
-      <Filter>Header Files\Libraries</Filter>
+    <ClInclude Include="include\core\clsUser.h">
+      <Filter>Header Files\Core</Filter>
     </ClInclude>
-    <ClInclude Include="clsDate.h">
-      <Filter>Header Files\Libraries</Filter>
+    <ClInclude Include="include\core\clsCurrency.h">
+      <Filter>Header Files\Core</Filter>
     </ClInclude>
-    <ClInclude Include="clsUtil.h">
-      <Filter>Header Files\Libraries</Filter>
+    <ClInclude Include="include\utils\clsString.h">
+      <Filter>Header Files\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="clsInputValidate.h">
-      <Filter>Header Files\Libraries</Filter>
+    <ClInclude Include="include\utils\clsDate.h">
+      <Filter>Header Files\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="clsScreen.h">
+    <ClInclude Include="include\utils\clsInputValidate.h">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="include\utils\clsUtil.h">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\clsScreen.h">
       <Filter>Header Files\Screens</Filter>
     </ClInclude>
-    <ClInclude Include="clsMainScreen.h">
+    <ClInclude Include="include\screens\clsMainScreen.h">
       <Filter>Header Files\Screens</Filter>
     </ClInclude>
-    <ClInclude Include="clsAddNewClientsScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
+    <ClInclude Include="include\screens\auth\clsLoginScreen.h">
+      <Filter>Header Files\Screens\Auth</Filter>
     </ClInclude>
-    <ClInclude Include="clsAddNewUserScreen.h">
+    <ClInclude Include="include\screens\auth\clsLoginRegisterScreen.h">
+      <Filter>Header Files\Screens\Auth</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\clients\clsClientListScreen.h">
+      <Filter>Header Files\Screens\Clients</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\clients\clsAddNewClientScreen.h">
+      <Filter>Header Files\Screens\Clients</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\clients\clsDeleteClientScreen.h">
+      <Filter>Header Files\Screens\Clients</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\clients\clsUpdateClientScreen.h">
+      <Filter>Header Files\Screens\Clients</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\clients\clsFindClientScreen.h">
+      <Filter>Header Files\Screens\Clients</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\transactions\clsTransactionsScreen.h">
+      <Filter>Header Files\Screens\Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\transactions\clsDepositScreen.h">
+      <Filter>Header Files\Screens\Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\transactions\clsWithdrawScreen.h">
+      <Filter>Header Files\Screens\Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\transactions\clsTotalBalancesScreen.h">
+      <Filter>Header Files\Screens\Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\transactions\clsTransferScreen.h">
+      <Filter>Header Files\Screens\Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\transactions\clsTransferLogScreen.h">
+      <Filter>Header Files\Screens\Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="include\screens\users\clsManageUsersScreen.h">
       <Filter>Header Files\Screens\Users</Filter>
     </ClInclude>
-    <ClInclude Include="clsDeleteClientScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
-    </ClInclude>
-    <ClInclude Include="clsDeleteUserScreen.h">
+    <ClInclude Include="include\screens\users\clsListUsersScreen.h">
       <Filter>Header Files\Screens\Users</Filter>
     </ClInclude>
-    <ClInclude Include="clsFindClientScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
-    </ClInclude>
-    <ClInclude Include="clsFindUserScreen.h">
+    <ClInclude Include="include\screens\users\clsAddNewUserScreen.h">
       <Filter>Header Files\Screens\Users</Filter>
     </ClInclude>
-    <ClInclude Include="clsListUserScreen.h">
+    <ClInclude Include="include\screens\users\clsDeleteUserScreen.h">
       <Filter>Header Files\Screens\Users</Filter>
     </ClInclude>
-    <ClInclude Include="clsManageUserScreen.h">
+    <ClInclude Include="include\screens\users\clsUpdateUserScreen.h">
       <Filter>Header Files\Screens\Users</Filter>
     </ClInclude>
-    <ClInclude Include="clsUpdateUserScreen.h">
+    <ClInclude Include="include\screens\users\clsFindUserScreen.h">
       <Filter>Header Files\Screens\Users</Filter>
     </ClInclude>
-    <ClInclude Include="clsUpdateClientScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
+    <ClInclude Include="include\screens\currency\clsCurrencyExchangeMainScreen.h">
+      <Filter>Header Files\Screens\Currency</Filter>
     </ClInclude>
-    <ClInclude Include="clsListScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
+    <ClInclude Include="include\screens\currency\clsCurrenciesListScreen.h">
+      <Filter>Header Files\Screens\Currency</Filter>
     </ClInclude>
-    <ClInclude Include="Global.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="include\screens\currency\clsFindCurrencyScreen.h">
+      <Filter>Header Files\Screens\Currency</Filter>
     </ClInclude>
-    <ClInclude Include="clsLoginScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
+    <ClInclude Include="include\screens\currency\clsUpdateCurrencyRateScreen.h">
+      <Filter>Header Files\Screens\Currency</Filter>
     </ClInclude>
-    <ClInclude Include="clsLoginRegisterScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
-    </ClInclude>
-    <ClInclude Include="clsTransferScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
-    </ClInclude>
-    <ClInclude Include="clsTransferLogScreen.h">
-      <Filter>Header Files\Screens\Client</Filter>
-    </ClInclude>
-    <ClInclude Include="clsDepositScreen.h">
-      <Filter>Header Files\Screens\Client\Transaction</Filter>
-    </ClInclude>
-    <ClInclude Include="clsTotalbalancesScreen.h">
-      <Filter>Header Files\Screens\Client\Transaction</Filter>
-    </ClInclude>
-    <ClInclude Include="clsTransactionsScreen.h">
-      <Filter>Header Files\Screens\Client\Transaction</Filter>
-    </ClInclude>
-    <ClInclude Include="clsWithDrawScreen.h">
-      <Filter>Header Files\Screens\Client\Transaction</Filter>
-    </ClInclude>
-    <ClInclude Include="clsCurrency.h">
-      <Filter>Header Files\Core</Filter>
-    </ClInclude>
-    <ClInclude Include="clsCurrencyExchangeMainScreen.h">
-      <Filter>Header Files\Screens\Client\CurrencyExchange</Filter>
-    </ClInclude>
-    <ClInclude Include="clsCurrenciesListScreen.h">
-      <Filter>Header Files\Screens\Client\CurrencyExchange</Filter>
-    </ClInclude>
-    <ClInclude Include="clsFindCurrencyScreen.h">
-      <Filter>Header Files\Screens\Client\CurrencyExchange</Filter>
-    </ClInclude>
-    <ClInclude Include="clsUpdateCurrencyRateScreen.h">
-      <Filter>Header Files\Screens\Client\CurrencyExchange</Filter>
-    </ClInclude>
-    <ClInclude Include="clsCurrencyCalculatorScreen.h">
-      <Filter>Header Files\Screens\Client\CurrencyExchange</Filter>
+    <ClInclude Include="include\screens\currency\clsCurrencyCalculatorScreen.h">
+      <Filter>Header Files\Screens\Currency</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -77,6 +77,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -92,6 +93,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -105,6 +107,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -120,6 +123,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -127,7 +131,42 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Bank Project.cpp" />
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\core\Global.cpp" />
+    <ClCompile Include="src\core\clsPerson.cpp" />
+    <ClCompile Include="src\core\clsBankClient.cpp" />
+    <ClCompile Include="src\core\clsUser.cpp" />
+    <ClCompile Include="src\core\clsCurrency.cpp" />
+    <ClCompile Include="src\utils\clsString.cpp" />
+    <ClCompile Include="src\utils\clsDate.cpp" />
+    <ClCompile Include="src\utils\clsInputValidate.cpp" />
+    <ClCompile Include="src\utils\clsUtil.cpp" />
+    <ClCompile Include="src\screens\clsScreen.cpp" />
+    <ClCompile Include="src\screens\clsMainScreen.cpp" />
+    <ClCompile Include="src\screens\auth\clsLoginScreen.cpp" />
+    <ClCompile Include="src\screens\auth\clsLoginRegisterScreen.cpp" />
+    <ClCompile Include="src\screens\clients\clsClientListScreen.cpp" />
+    <ClCompile Include="src\screens\clients\clsAddNewClientScreen.cpp" />
+    <ClCompile Include="src\screens\clients\clsDeleteClientScreen.cpp" />
+    <ClCompile Include="src\screens\clients\clsUpdateClientScreen.cpp" />
+    <ClCompile Include="src\screens\clients\clsFindClientScreen.cpp" />
+    <ClCompile Include="src\screens\transactions\clsTransactionsScreen.cpp" />
+    <ClCompile Include="src\screens\transactions\clsDepositScreen.cpp" />
+    <ClCompile Include="src\screens\transactions\clsWithdrawScreen.cpp" />
+    <ClCompile Include="src\screens\transactions\clsTotalBalancesScreen.cpp" />
+    <ClCompile Include="src\screens\transactions\clsTransferScreen.cpp" />
+    <ClCompile Include="src\screens\transactions\clsTransferLogScreen.cpp" />
+    <ClCompile Include="src\screens\users\clsManageUsersScreen.cpp" />
+    <ClCompile Include="src\screens\users\clsListUsersScreen.cpp" />
+    <ClCompile Include="src\screens\users\clsAddNewUserScreen.cpp" />
+    <ClCompile Include="src\screens\users\clsDeleteUserScreen.cpp" />
+    <ClCompile Include="src\screens\users\clsUpdateUserScreen.cpp" />
+    <ClCompile Include="src\screens\users\clsFindUserScreen.cpp" />
+    <ClCompile Include="src\screens\currency\clsCurrencyExchangeMainScreen.cpp" />
+    <ClCompile Include="src\screens\currency\clsCurrenciesListScreen.cpp" />
+    <ClCompile Include="src\screens\currency\clsFindCurrencyScreen.cpp" />
+    <ClCompile Include="src\screens\currency\clsUpdateCurrencyRateScreen.cpp" />
+    <ClCompile Include="src\screens\currency\clsCurrencyCalculatorScreen.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Clients.txt" />
@@ -137,41 +176,41 @@
     <Text Include="Users.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="clsAddNewClientsScreen.h" />
-    <ClInclude Include="clsAddNewUserScreen.h" />
-    <ClInclude Include="clsBankClient.h" />
-    <ClInclude Include="clsCurrenciesListScreen.h" />
-    <ClInclude Include="clsCurrency.h" />
-    <ClInclude Include="clsCurrencyCalculatorScreen.h" />
-    <ClInclude Include="clsCurrencyExchangeMainScreen.h" />
-    <ClInclude Include="clsDate.h" />
-    <ClInclude Include="clsDeleteClientScreen.h" />
-    <ClInclude Include="clsDeleteUserScreen.h" />
-    <ClInclude Include="clsDepositScreen.h" />
-    <ClInclude Include="clsFindClientScreen.h" />
-    <ClInclude Include="clsFindCurrencyScreen.h" />
-    <ClInclude Include="clsFindUserScreen.h" />
-    <ClInclude Include="clsInputValidate.h" />
-    <ClInclude Include="clsListScreen.h" />
-    <ClInclude Include="clsListUserScreen.h" />
-    <ClInclude Include="clsLoginRegisterScreen.h" />
-    <ClInclude Include="clsLoginScreen.h" />
-    <ClInclude Include="clsMainScreen.h" />
-    <ClInclude Include="clsManageUserScreen.h" />
-    <ClInclude Include="clsPerson.h" />
-    <ClInclude Include="clsScreen.h" />
-    <ClInclude Include="clsString.h" />
-    <ClInclude Include="clsTotalbalancesScreen.h" />
-    <ClInclude Include="clsTransactionsScreen.h" />
-    <ClInclude Include="clsTransferLogScreen.h" />
-    <ClInclude Include="clsTransferScreen.h" />
-    <ClInclude Include="clsUpdateClientScreen.h" />
-    <ClInclude Include="clsUpdateCurrencyRateScreen.h" />
-    <ClInclude Include="clsUpdateUserScreen.h" />
-    <ClInclude Include="clsUser.h" />
-    <ClInclude Include="clsUtil.h" />
-    <ClInclude Include="clsWithDrawScreen.h" />
-    <ClInclude Include="Global.h" />
+    <ClInclude Include="include\core\Global.h" />
+    <ClInclude Include="include\core\clsPerson.h" />
+    <ClInclude Include="include\core\clsBankClient.h" />
+    <ClInclude Include="include\core\clsUser.h" />
+    <ClInclude Include="include\core\clsCurrency.h" />
+    <ClInclude Include="include\utils\clsString.h" />
+    <ClInclude Include="include\utils\clsDate.h" />
+    <ClInclude Include="include\utils\clsInputValidate.h" />
+    <ClInclude Include="include\utils\clsUtil.h" />
+    <ClInclude Include="include\screens\clsScreen.h" />
+    <ClInclude Include="include\screens\clsMainScreen.h" />
+    <ClInclude Include="include\screens\auth\clsLoginScreen.h" />
+    <ClInclude Include="include\screens\auth\clsLoginRegisterScreen.h" />
+    <ClInclude Include="include\screens\clients\clsClientListScreen.h" />
+    <ClInclude Include="include\screens\clients\clsAddNewClientScreen.h" />
+    <ClInclude Include="include\screens\clients\clsDeleteClientScreen.h" />
+    <ClInclude Include="include\screens\clients\clsUpdateClientScreen.h" />
+    <ClInclude Include="include\screens\clients\clsFindClientScreen.h" />
+    <ClInclude Include="include\screens\transactions\clsTransactionsScreen.h" />
+    <ClInclude Include="include\screens\transactions\clsDepositScreen.h" />
+    <ClInclude Include="include\screens\transactions\clsWithdrawScreen.h" />
+    <ClInclude Include="include\screens\transactions\clsTotalBalancesScreen.h" />
+    <ClInclude Include="include\screens\transactions\clsTransferScreen.h" />
+    <ClInclude Include="include\screens\transactions\clsTransferLogScreen.h" />
+    <ClInclude Include="include\screens\users\clsManageUsersScreen.h" />
+    <ClInclude Include="include\screens\users\clsListUsersScreen.h" />
+    <ClInclude Include="include\screens\users\clsAddNewUserScreen.h" />
+    <ClInclude Include="include\screens\users\clsDeleteUserScreen.h" />
+    <ClInclude Include="include\screens\users\clsUpdateUserScreen.h" />
+    <ClInclude Include="include\screens\users\clsFindUserScreen.h" />
+    <ClInclude Include="include\screens\currency\clsCurrencyExchangeMainScreen.h" />
+    <ClInclude Include="include\screens\currency\clsCurrenciesListScreen.h" />
+    <ClInclude Include="include\screens\currency\clsFindCurrencyScreen.h" />
+    <ClInclude Include="include\screens\currency\clsUpdateCurrencyRateScreen.h" />
+    <ClInclude Include="include\screens\currency\clsCurrencyCalculatorScreen.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
